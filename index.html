@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RTIH Outposts</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  --rtih-navy:#0b1f3a;
+  --rtih-navy-dark:#071326;
+  --rtih-teal:#14b8a6;
+  --rtih-yellow:#facc15;
+  --rtih-bg:#f4f6fa;
+  --text-dark:#0f172a;
+  --glass:rgba(255,255,255,.9);
+}
+
+body{
+  font-family:Inter,sans-serif;
+  background:linear-gradient(180deg,#f7f9fd,#eef2f7);
+  color:var(--text-dark);
+}
+
+/* ================= NAVBAR ================= */
+.rtih-navbar{
+  
+  background:#fff;
+  border-bottom:1px solid #e5e7eb;
+  position:sticky;
+  top:0;
+  z-index:999;
+}
+
+.nav-container{
+  max-width:1300px;
+  margin:auto;
+  padding:8px 24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.nav-logo{
+  height:57px;
+  margin-left:-122px;   /* ⬅ move RTIH logo slightly right */
+}
+
+.nav-gov-logo{
+  height:70px;
+  margin-right:-222px;  /* ⬅ move Govt logo slightly left */
+}
+
+
+.nav-center{
+  display:flex;
+  gap:33px;
+}
+
+.nav-center a{
+  text-decoration:none;
+  font-weight:500;
+  color:#0f172a;
+  position:relative;
+}
+
+.nav-center a::after{
+  content:'';
+  position:absolute;
+  left:0;
+  bottom:-6px;
+  width:0;
+  height:2px;
+  background:var(--rtih-teal);
+  transition:.3s;
+}
+
+.nav-center a:hover::after{
+  width:100%;
+}
+
+/* ================= HERO ================= */
+.hero{
+  min-height:calc(100vh - 88px); /* navbar height */
+  padding-top:0;
+  display:flex;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+  color:#fff;
+}
+
+/* MAIN BACKGROUND + IMAGE MERGE */
+.hero-bg{
+  position:absolute;
+  inset:0;
+
+  background:
+    linear-gradient(
+      120deg,
+      rgba(11,31,58,.95) 20%,
+      rgba(15,47,90,.92) 60%,
+      rgba(18,62,122,.9) 100%
+    ),
+    radial-gradient(circle at 85% 45%, rgba(20,184,166,.45), transparent 45%),
+    radial-gradient(circle at 90% 70%, rgba(250,204,21,.25), transparent 55%),
+    url("./assessts/hero\ section\ image.png");
+
+  background-size: cover;
+  background-position: right center;
+  background-repeat: no-repeat;
+
+  /* MAGIC PART */
+  background-blend-mode: overlay, normal, normal, luminosity;
+}
+
+/* SOFT FADE FOR IMAGE SIDE */
+.hero-bg::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(11,31,58,1) 0%,
+      rgba(11,31,58,.85) 40%,
+      rgba(11,31,58,.4) 65%,
+      rgba(11,31,58,.15) 80%,
+      transparent 100%
+    );
+}
+
+/* CONTENT */
+.hero-content{
+  max-width:820px;          /* tighter width like official RTIH */
+  margin-left:-700px;            /* force left alignment */
+  text-align:left;
+  position:relative;
+  z-index:2;
+  animation:fadeUp 1.2s ease forwards;
+}
+.hero .container{
+  max-width:1300px;        /* full usable width */
+  padding-left:80px;       /* pushes content nicely from left */
+}
+
+.hero-actions{
+  margin-top:60px;
+  display:flex;
+  align-items:center;
+}
+
+/* OPTIONAL subtle animation */
+@keyframes fadeUp{
+  from{
+    opacity:0;
+    transform:translateY(30px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* ================= GLOBAL ================= */
+section{padding:100px 20px}
+.container{max-width:1200px;margin:auto}
+
+.white-section{
+  background:#ffffff;
+}
+
+h1{font-size:56px;font-weight:800;margin-bottom:26px}
+h2{font-size:36px;margin-bottom:14px}
+h3{font-size:20px;margin-bottom:10px}
+
+p{
+  font-size:17px;
+  line-height:1.75;
+  color:#334155;
+}
+
+.hero p{color:#e5e7eb}
+
+.small{
+  font-size:13px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:#a5f3fc;
+  margin-bottom:18px;
+}
+
+/* Divider */
+.section-divider{
+  width:80px;
+  height:4px;
+  background: linear-gradient(90deg, #4c1d95, #a855f7);
+  border-radius:4px;
+  margin:16px 0 28px;
+}
+
+
+/* Buttons */
+.btn-primary{
+  background:linear-gradient(135deg,var(--rtih-yellow),#fde047);
+  color:#111827;
+  padding:16px 34px;
+  border-radius:14px;
+  font-weight:800;
+  text-decoration:none;
+  display:inline-block;
+  transition:.3s ease;
+}
+
+.btn-primary:hover{
+  transform:translateY(-2px);
+}
+
+.btn-link{
+  color:var(--rtih-yellow);
+  font-weight:700;
+  margin-left:26px;
+  text-decoration:none;
+}
+
+/* ================= CARDS ================= */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:66px;
+  margin-top:56px;
+}
+
+.card{
+  background:var(--glass);
+  padding:22px 22px;
+  border-radius:22px;
+  box-shadow:0 20px 50px rgba(11,31,58,.12);
+  transition:.3s ease;
+}
+
+.card:hover{
+  transform:translateY(-10px);
+}
+
+/* ================= ICON CARDS ================= */
+.icon-card{
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  min-height:200px;
+}
+
+.icon-card img{
+  width:77px;
+  height:88px;
+  object-fit:contain;
+  margin-bottom:22px;
+}
+
+.icon-card p{
+  font-size:16px;
+  font-weight:600;
+  line-height:1.6;
+  color:#1e293b;
+}
+
+.icon-card p strong{
+  display:block;
+  font-size:17px;
+  margin-bottom:6px;
+  color:#0f172a;
+}
+
+/* ================= DIAGRAM ================= */
+.diagram{
+  background:linear-gradient(
+    135deg,
+    rgba(20,184,166,.15),
+    rgba(99,102,241,.12)
+  );
+  border-radius:24px;
+  height:400px;
+  margin:48px 0 28px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#475569;
+  font-weight:700;
+  font-size:18px;
+}
+
+
+
+/* ================= FOOTER CTA ================= */
+.footer{
+  background:linear-gradient(160deg,var(--rtih-navy),var(--rtih-navy-dark));
+  color:#fff;
+  text-align:center;
+}
+
+
+
+/* ================= WHO CAN PARTNER ================= */
+
+.who-can-outpost{
+  padding:110px 20px;
+  background:#ffffff;
+  text-align:center;
+}
+
+/* Title */
+.outpost-title{
+  font-size:42px;
+  font-weight:800;
+  color:#0f172a;
+  margin-bottom:12px;
+}
+
+/* Yellow divider */
+.outpost-divider{
+  width:56px;
+  height:4px;
+  background:#6f0372;
+  border-radius:4px;
+  margin:0 auto 48px;
+}
+
+/* Pills container */
+.outpost-tags{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:18px;
+  max-width:900px;
+  margin:0 auto 36px;
+}
+
+/* Individual pill – plain by default */
+.outpost-tag{
+  padding:14px 28px;
+  border-radius:999px;
+  font-size:15.5px;
+  font-weight:600;
+  color:#0f172a;
+  background:#ffffff;
+  border:1.5px solid #e5e7eb;
+  transition:all .3s ease;
+  cursor:pointer;
+}
+
+/* Hover → purple + visible text */
+.outpost-tag:hover{
+  background:#7c3aed;
+  color:#ffffff;
+  border-color:#7c3aed;
+  box-shadow:0 12px 28px rgba(124,58,237,.35);
+  transform:translateY(-2px);
+}
+
+/* Helper text */
+.outpost-helper{
+  font-size:15px;
+  color:#6b7280;
+}
+
+/* Responsive */
+@media(max-width:768px){
+  .outpost-title{font-size:34px}
+}
+
+
+
+/* ================= OUTPOST TYPES ================= */
+
+.outpost-types{
+  padding: 110px 20px;
+  background: linear-gradient(180deg, #ffffff, #f8fafc);
+}
+
+.section-title{
+  text-align:center;
+  font-size:40px;
+  font-weight:800;
+  color:#0f172a;
+  margin-bottom:12px;
+}
+
+.outpost-types .section-divider{
+  margin:0 auto 60px;
+}
+
+/* Grid */
+.outpost-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));
+  gap:40px;
+}
+
+/* Card */
+.outpost-card{
+  background:#ffffff;
+  padding:48px 42px;
+  border-radius:24px;
+  position:relative;
+  box-shadow:0 25px 60px rgba(15,23,42,.08);
+  transition:all .4s ease;
+  overflow:hidden;
+}
+
+/* Hover effect */
+.outpost-card:hover{
+  transform:translateY(-12px);
+  box-shadow:0 35px 80px rgba(15,23,42,.15);
+}
+
+/* Level badge */
+.outpost-level{
+  display:inline-block;
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  padding:8px 16px;
+  border-radius:999px;
+  margin-bottom:22px;
+}
+
+/* Level-specific styling */
+.level-one .outpost-level{
+  background:rgba(13,110,253,.12);
+  color:#0d6efd;
+}
+
+.level-two .outpost-level{
+  background:rgba(20,184,166,.14);
+  color:#0f766e;
+}
+
+/* Headings */
+.outpost-card h3{
+  font-size:24px;
+  font-weight:700;
+  color:#0f172a;
+  margin-bottom:16px;
+}
+
+/* Description */
+.outpost-card p{
+  font-size:16.5px;
+  line-height:1.75;
+  color:#475569;
+}
+
+/* Subtle top accent */
+.outpost-card::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:6px;
+  background:linear-gradient(90deg, #0d6efd, #22d3ee);
+}
+
+.level-two::before{
+  background:linear-gradient(90deg, #14b8a6, #a7f3d0);
+}
+
+/* Responsive */
+@media(max-width:768px){
+  .section-title{font-size:34px}
+  .outpost-card{padding:36px 30px}
+}
+s
+
+/* ABOUT RTIH */
+.about-rtih {
+  padding: 110px 20px;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.about-rtih::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(20,184,166,.08), transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(250,204,21,.08), transparent 45%);
+  pointer-events: none;
+}
+
+/* Headings */
+.about-title {
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: .4px;
+  text-align: center;
+  color: #0f172a;
+  margin-bottom: 10px;
+  animation: fadeUp .9s ease forwards;
+}
+
+.about-subtitle {
+  font-size: 18px;
+  font-weight: 600;
+  color: #475569;
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 24px;
+  animation: fadeUp 1.05s ease forwards;
+}
+
+/* Divider */
+.about-rtih .section-divider {
+  margin: 0 auto 30px;
+}
+
+/* Description */
+.about-description {
+  max-width: 860px;
+  margin: 0 auto 50px;
+  font-size: 17px;
+  line-height: 1.8;
+  color: #334155;
+  text-align: center;
+  animation: fadeUp 1.15s ease forwards;
+}
+
+/* ADVANCED NETWORK STRIP */
+.network-strip {
+  display: flex;
+  justify-content: center;
+  gap: 56px;
+  flex-wrap: wrap;
+  padding-top: 24px;
+  position: relative;
+  animation: fadeUp 1.25s ease forwards;
+}
+
+.network-strip span {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #0f172a;
+  position: relative;
+  padding: 6px 0;
+}
+
+/* sleek underline reveal */
+.network-strip span::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #51054d, #facc15);
+  transition: all .5s ease;
+  transform: translateX(-50%);
+}
+
+.network-strip span:hover::after {
+  width: 100%;
+}
+
+.network-strip span:hover {
+  color: #5a056b;
+}
+.section-above::after {
+  content: "";
+  display: block;
+  height: 1px;
+  width: 80%;
+  margin: 60px auto 0;
+  background: linear-gradient(to right, transparent, #e2e8f0, transparent);
+}
+
+/* Animations */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .about-title {
+    font-size: 32px;
+  }
+
+  .about-subtitle {
+    font-size: 16px;
+  }
+
+  .network-strip {
+    gap: 32px;
+  }
+}
+
+
+/* ================= COMPACT STRATEGIC CTA ================= */
+
+.strategic-cta-compact {
+  padding: 0 20px 70px;
+  margin-top: -40px; /* pulls section upward */
+  position: relative;
+  z-index: 5;
+}
+
+
+.cta-compact-wrapper {
+  max-width: 1100px;
+  margin: 0 auto;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 35px 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+  box-shadow: 0 25px 60px rgba(15,23,42,0.08);
+}
+
+
+/* subtle hover */
+.cta-compact-wrapper:hover {
+  box-shadow: 0 15px 40px rgba(15,23,42,0.06);
+}
+
+/* TEXT AREA */
+.cta-text h3 {
+  font-size: 22px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 8px;
+}
+
+.cta-text p {
+  font-size: 15px;
+  color: #475569;
+  margin: 0;
+  max-width: 550px;
+}
+
+/* BUTTON AREA */
+.cta-buttons {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-shrink: 0;
+}
+
+/* PRIMARY SMALL BUTTON */
+.btn-primary-small {
+  background: #7c3aed;
+  color: #ffffff;
+  padding: 12px 26px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all .3s ease;
+}
+
+.btn-primary-small:hover {
+  background: #5b21b6;
+  transform: translateY(-2px);
+}
+
+/* SIMPLE LINK BUTTON */
+.btn-link-small {
+  font-size: 14px;
+  font-weight: 600;
+  color: #7c3aed;
+  text-decoration: none;
+  transition: all .3s ease;
+}
+
+.btn-link-small:hover {
+  text-decoration: underline;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 900px) {
+
+  .cta-compact-wrapper {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 30px;
+  }
+
+  .cta-buttons {
+    width: 100%;
+    justify-content: flex-start;
+    margin-top: 15px;
+  }
+}
+
+/* ================= RTIH FOOTER ================= */
+.rtih-footer{
+  background:#5b2a86;
+  color:#ffffff;
+  padding:80px 20px 25px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.footer-container{
+  max-width:1300px;
+  margin:auto;
+  display:grid;
+  grid-template-columns: 1.3fr 1fr 1fr 1.2fr;
+  gap:60px;
+}
+
+/* Left Logo */
+.footer-logo{
+  height:60px;
+  margin-bottom:20px;
+}
+
+/* Paragraph text */
+.footer-col p{
+  font-size:15px;
+  line-height:1.7;
+  color:#e9dff7;
+  margin-bottom:18px;
+}
+
+.footer-col h4{
+  font-size:18px;
+  margin-bottom:20px;
+  font-weight:600;
+  color:#ffffff;
+}
+
+/* Links */
+.footer-col a{
+  display:block;
+  margin-bottom:12px;
+  font-size:15px;
+  color:#e9dff7;
+  text-decoration:none;
+  transition:0.3s ease;
+}
+
+.footer-col a:hover{
+  color:#facc15;
+  padding-left:4px;
+}
+
+/* Subscribe Button */
+.subscribe-btn{
+  background:#facc15;
+  border:none;
+  padding:14px 40px;
+  border-radius:30px;
+  font-weight:600;
+  cursor:pointer;
+  font-size:15px;
+  margin-top:10px;
+  transition:0.3s ease;
+}
+
+.subscribe-btn:hover{
+  background:#ffd84d;
+}
+
+/* Bottom Bar */
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,0.15);
+  margin-top:60px;
+  padding-top:20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  font-size:14px;
+  color:#e9dff7;
+}
+
+.footer-bottom-links a{
+  color:#e9dff7;
+  margin-left:20px;
+  text-decoration:none;
+  transition:0.3s ease;
+}
+
+.footer-bottom-links a:hover{
+  color:#facc15;
+}
+
+/* Responsive */
+@media(max-width:992px){
+  .footer-container{
+    grid-template-columns: 1fr 1fr;
+    gap:40px;
+  }
+}
+
+@media(max-width:600px){
+  .footer-container{
+    grid-template-columns: 1fr;
+  }
+
+  .footer-bottom{
+    flex-direction:column;
+    gap:10px;
+    text-align:center;
+  }
+
+  .footer-bottom-links a{
+    margin:0 8px;
+  }
+}
+
+
+
+/* ================= ANIMATION ================= */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:none}
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:768px){
+  h1{font-size:40px}
+  h2{font-size:30px}
+  .btn-link{display:block;margin-top:20px}
+  .nav-center{display:none}
+
+  .hero-content{
+    max-width:100%;
+  }
+
+  h1{
+    font-size:38px;
+  }
+}
+
+
+</style>
+</head>
+
+<body>
+
+<!-- RTIH NAVBAR -->
+<header class="rtih-navbar">
+  <div class="nav-container">
+    <div class="nav-left">
+      <img src="./assessts/rtih-logo.svg" alt="RTIH Logo" class="nav-logo">
+    </div>
+
+    <nav class="nav-center">
+      <a href="/">Home</a>
+      <a href="/about-rtih">About RTIH</a>
+      <a href="/programs-events">Programs & Events</a>
+      <a href="/focus-segments">Focus Segments</a>
+      <a href="/locations">Locations</a>
+      <a href="/partners">Partners</a>
+      <a href="/whats-new">What’s New</a>
+      <a href="/opportunities">Opportunities</a>
+    </nav>
+
+    <div class="nav-right">
+      <img src="./assessts/ap-logo.webp" alt="AP Govt" class="nav-gov-logo">
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="small">RTIH Outposts</div>
+      <h1>Extending Andhra Pradesh’s Innovation Network Across Regions</h1>
+      <p>
+        RTIH Outposts are institutional partners within the RTIH statewide innovation network, enabling
+        universities, colleges, and regional centres to deliver startup support locally.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-primary">Partner as an RTIH Outpost</a>
+        <a class="btn-link">Talk to the RTIH Team</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="white-section about-rtih">
+  <div class="container">
+
+    <!-- Main Heading -->
+    <h2 class="about-title">What RTIH Outposts Are</h2>
+
+    <!-- Supporting Heading -->
+    <h3 class="about-subtitle">RTIH is a Network — Not a Single Hub</h3>
+
+    <div class="section-divider"></div>
+
+    <p class="about-description">
+      RTIH operates as a networked innovation ecosystem, with central coordination and distributed Outposts 
+      working together to enable inclusive, region-led entrepreneurship across Andhra Pradesh.
+    </p>
+
+    <div class="network-strip">
+      <span>One Network</span>
+      <span>Shared Standards</span>
+      <span>Local Delivery</span>
+      <span>Statewide Access</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- MODEL -->
+<section>
+  <div class="container">
+    <h2 class="section-title">Hub-and-Outpost Model</h2>
+    <div class="outpost-divider"></div>
+
+    <div class="diagram">Hub-and-Outpost Diagram</div>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Coordinate</h3>
+        <p>RTIH provides governance, platforms, mentors, investors, and flagship programs.</p>
+      </div>
+      <div class="card">
+        <h3>Enable</h3>
+        <p>Level-1 Outposts incubate startups and mentor Level-2 Outposts.</p>
+      </div>
+      <div class="card">
+        <h3>Deliver</h3>
+        <p>Level-2 Outposts provide accessible local support and referrals.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OUTPOST TYPES -->
+<section class="white-section outpost-types">
+  <div class="container">
+
+    <!-- Section Heading -->
+    <h2 class="section-title">Outpost Types</h2>
+    <div class="section-divider"></div>
+
+    <div class="outpost-grid">
+
+      <!-- Level 1 Card -->
+      <div class="outpost-card level-one">
+        <span class="outpost-level">Level 1</span>
+        <h3>Anchor Institutions</h3>
+        <p>
+          Established universities and mature incubators that act as regional anchors,
+          incubating startups and supporting emerging Outposts across the ecosystem.
+        </p>
+      </div>
+
+      <!-- Level 2 Card -->
+      <div class="outpost-card level-two">
+        <span class="outpost-level">Level 2</span>
+        <h3>Regional & Emerging Centres</h3>
+        <p>
+          Colleges, EDCs, and town or district-level centres that provide accessible local
+          startup support and build strong regional innovation pipelines.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- WHY -->
+<section>
+  <div class="container">
+    <h2 class="section-title">Why Institutions Partner with RTIH</h2>
+    <div class="outpost-divider"></div>
+
+    <div class="cards">
+
+      <div class="card icon-card">
+        <img src="./assessts/iconn 1.png">
+        <p><strong>Official Ecosystem</strong>Be part of Andhra Pradesh’s official innovation ecosystem</p>
+      </div>
+
+      <div class="card icon-card">
+        <img src="./assessts/iconnn 2.png">
+        <p><strong>Access & Networks</strong>Statewide mentors, investors, and flagship programs</p>
+      </div>
+
+      <div class="card icon-card">
+        <img src="./assessts/icon 3.png">
+        <p><strong>Capacity & Quality</strong>Build institutional incubation and entrepreneurship capability</p>
+      </div>
+
+      <div class="card icon-card">
+        <img src="./assessts/iconn 4.png">
+        <p><strong>Visibility & Trust</strong>Co-branding and recognition across the RTIH network</p>
+      </div>
+
+      <div class="card icon-card">
+        <img src="./assessts/iconn 5.png">
+        <p><strong>Startup Pathways</strong>Seamless referrals to advanced support and markets</p>
+      </div>
+
+      <div class="card icon-card">
+        <img src="./assessts/iconn 6.png">
+        <p><strong>Policy Alignment</strong>Direct contribution to inclusive innovation and job creation</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- WHO CAN PARTNER -->
+<<section class="who-can-outpost">
+  <div class="container">
+
+    <h2 class="outpost-title">Who Can Become an RTIH Outpost</h2>
+    <div class="outpost-divider"></div>
+
+    <div class="outpost-tags">
+      <span class="outpost-tag">Universities</span>
+      <span class="outpost-tag">Colleges with EDCs / IEDCs</span>
+      <span class="outpost-tag">Incubation Centres</span>
+      <span class="outpost-tag active">District Innovation Hubs</span>
+      <span class="outpost-tag">Non-profit Organisations</span>
+    </div>
+
+    <p class="outpost-helper">
+      RTIH partners with institutions at different stages of maturity.
+    </p>
+
+  </div>
+</section>
+
+
+
+<!-- ADVANCED STRATEGIC CTA -->
+<section class="strategic-cta-compact">
+  <div class="cta-compact-wrapper">
+
+    <div class="cta-text">
+      <h3>Join Andhra Pradesh’s Innovation Network</h3>
+      <p>Partner with RTIH to strengthen regional innovation capacity across the state.</p>
+    </div>
+
+    <div class="cta-buttons">
+      <a href="rtih-outpost-partnership.html" class="btn-primary-small">
+        Explore Partnership
+      </a>
+      <a href="contact-rtih.html" class="btn-link-small">
+        Speak to Team →
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+
+
+
+
+<footer class="rtih-footer">
+  <div class="footer-container">
+
+    <!-- Column 1 -->
+    <div class="footer-col">
+      <img src="https://rtih.co.in/assets/logo-white.svg" class="footer-logo">
+
+      <p>
+        Andhra Pradesh's premier innovation hub, fostering entrepreneurship
+        and technology development across the state through our hub-and-spoke model.
+      </p>
+
+      <p>
+        4th Floor, Mayuri Tech Park, Mangalagiri, Guntur<br>
+        Andhra Pradesh 522503
+      </p>
+
+      <p>
+        📞 +91 7396603335<br>
+        ✉️ connect@rtih.co.in
+      </p>
+
+      <p>
+        Available on Monday to Friday 10:30 am -5:30 pm<br>
+        (except public holidays)
+      </p>
+    </div>
+
+    <!-- Column 2 -->
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="/about-rtih">About RTIH</a>
+      <a href="/programs">Programs</a>
+      <a href="#">AP Start-Up Portal</a>
+      <a href="/resources">Resources</a>
+      <a href="/events">Events</a>
+      <a href="/careers">Careers</a>
+    </div>
+
+    <!-- Column 3 -->
+    <div class="footer-col">
+      <h4>Support & Services</h4>
+      <a href="/contact">Contact Support</a>
+      <a href="/feedback">Feedback & Grievances</a>
+      <a href="/faqs">FAQs</a>
+    </div>
+
+    <!-- Column 4 -->
+    <div class="footer-col">
+      <h4>Stay Updated</h4>
+      <p>
+        Subscribe to our newsletter for the latest updates
+        on programs, events, and opportunities.
+      </p>
+      <button class="subscribe-btn">Subscribe</button>
+    </div>
+
+  </div>
+
+  <!-- Bottom -->
+  <div class="footer-bottom">
+    <div>
+      © 2025 Government of Andhra Pradesh. All rights reserved.
+    </div>
+
+    <div class="footer-bottom-links">
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+      <a href="/rti">RTI</a>
+    </div>
+  </div>
+</footer>
+
+
+</body>
+</html>
